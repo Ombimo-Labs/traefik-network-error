@@ -1,0 +1,20 @@
+services:
+  web:
+    image: nginx:alpine
+    container_name: app1-nginx
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.app1.rule=Host(`app1.local`)"
+      - "traefik.http.routers.app1.entrypoints=web"
+      - "traefik.docker.network=traefik_web_proxy"
+    networks:
+      - traefik_web_proxy
+      - app1_internal_network
+
+networks:
+  traefik_web_proxy:
+    external: true
+
+  app1_internal_network:

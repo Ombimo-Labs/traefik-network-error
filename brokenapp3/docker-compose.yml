@@ -1,0 +1,21 @@
+services:
+  web:
+    image: nginx:alpine
+    container_name: app3-nginx
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.broken-app3.rule=Host(`broken-app3.local`)"
+      - "traefik.http.routers.broken-app3.entrypoints=web"
+      # uncommenting the line below will fix the issue, but for demonstration purposes, we will keep it commented to show the broken configuration
+      #- "traefik.docker.network=traefik_web_proxy"
+    networks:
+      - traefik_web_proxy
+      - broken_app3_internal_network
+
+networks:
+  traefik_web_proxy:
+    external: true
+
+  broken_app3_internal_network:
